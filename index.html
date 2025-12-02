@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text"  id="input1" placeholder=" loan amount">
+    <input type="text" id="input2" placeholder=" duration in months">
+    <input type="number" id="input3" placeholder=" salary">
+    <button >Calculate</button>
+    <p id="result">
+
+    </p>
+    <script>
+        const btn = document.querySelector("button");
+        const result = document.querySelector("#result");
+        const loan_amount =document.getElementById("input1");
+        const duration = document.getElementById("input2");
+        let Interest_rate=0;
+        btn.addEventListener("click",()=>{
+            if(duration.value<=12){Interest_rate=0.03}
+            if(duration.value>13 && duration.value<=36){Interest_rate=0.05}
+            if( duration.value>36){Interest_rate=0.05}
+            let total=loan_amount.value * (1+Interest_rate);
+            let mensualité = total / duration;
+            if(mensualité > 0.4){alert("Refusé : mensualité trop élevée (X MAD) pour un salaire de Y.")}
+            else{
+                result.innerHTML = `
+                            <div>
+                                <h1>Montant demandé : ${result}</h1>
+                                <h1>Durée : ${}</h1>
+                                <h1>Taux appliqué : ${}</h1>
+                                <h1>Mensualité : ${}</h1>
+                                <h1>Total à rembourser : ${}</h1>
+                            </div>
+                `
+            }
+        });
+    </script>
+</body>
+</html>
